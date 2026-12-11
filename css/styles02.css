@@ -1,0 +1,208 @@
+a:link {
+ color: white;
+ text-decoration: none;
+ margin: 5px;
+ 
+}
+
+a:visited {
+ color: white;
+}
+
+a:hover {
+ color: white;
+ text-decoration: underline;
+
+}
+a:active {
+ color: white;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: white;
+}
+
+ul {
+	display: flex;
+}
+
+.container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 3fr 1fr; 
+  grid-template-rows: auto 1fr auto; 
+  grid-template-areas:
+    "header  header"
+    "content sidebar"
+    "footer  footer";
+  gap: 15px;
+  min-height: 100vh;
+  padding: 15px;
+}
+
+.container div {
+    grid-area: unset;
+    display: flex;
+    background-color: ;
+    color: #7c2608;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+#header {
+	grid-area: header;
+	justify-content: flex-start;
+    align-items: center;
+    background-color: #7c2608;
+    
+}
+
+#content {
+  grid-area: content;
+  background-color: ;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px; 
+}
+
+#content h1 {
+	font-size: 9rem;
+	line-height: 1; 
+	margin: 0 50px; 
+  
+}
+
+#content h6 {
+	font-size: 1.7rem;
+	font-style: italic;
+	line-height: 1rem; 
+	margin: 0 50px; 
+}
+
+
+#content p {
+	font-size: 1.5rem;
+	line-height: 2; 
+	margin: 50px 50px; 
+}
+
+ 
+
+#sidebar {
+	background-image: url("../images/africa-poster01.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	justify-content: flex-end;
+	grid-area: sidebar;
+}
+
+#footer {
+    background-color: #7c2608;
+	color: white;
+	justify-content: center;
+    grid-area: footer;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 2fr 1fr; 
+  }
+
+  #content h1 {
+    font-size: 6rem; 
+    margin: 0 25px;
+  }
+
+  #content h6,
+  #content p {
+    margin-left: 25px;
+    margin-right: 25px;
+  }
+}
+
+.gallery {
+	/*border: 1px solid black;*/
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0px;
+	justify-content: center;
+}
+
+.gallery-item {
+	width: 250px;
+	/*border: 1px solid black; OPTION TO CONSIDER*/
+
+}
+
+.gallery-item img {
+	width: 100%;
+	display: block;
+
+}
+
+
+
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr; 
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "header"
+      "content"
+      "sidebar"
+      "footer";
+  }
+
+  #sidebar {
+    min-height: 300px; 
+  }
+
+  #content h1 {
+    font-size: 4.5rem;
+  }
+  
+  #content h6 {
+    font-size: 1.3rem;
+    line-height: 2;
+    
+  }
+}
+
+
+@media (max-width: 480px) {
+  .container {
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .container div {
+    padding: 15px;
+    font-size: 1.2rem;
+  }
+
+  #content h1 {
+    font-size: 3rem;
+    margin: 0 10px;
+  }
+
+  #content h6 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    
+  }
+
+  #content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 20px 10px;
+  }
+}
